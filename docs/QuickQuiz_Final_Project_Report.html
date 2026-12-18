@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QuickQuiz Final Project Report</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: Arial, sans-serif; color:#172033; line-height:1.45; font-size:11pt; }
+h1 { color:#6557DF; font-size:20pt; break-before:page; margin-top:0; }
+h2 { color:#5144C8; font-size:14pt; }
+.cover { text-align:center; min-height:250mm; padding-top:45mm; break-after:page; }
+.cover h1 { font-size:32pt; color:#172033; break-before:auto; }
+.cover .accent { color:#6557DF; font-size:16pt; }
+.toc p { margin:4mm 0 4mm 8mm; }
+.title { text-align:center; }
+.figure { text-align:center; margin:8mm 0; break-inside:avoid; }
+.figure img { max-width:100%; max-height:170mm; object-fit:contain; }
+.figure em { display:block; color:#777; font-size:9pt; margin-top:2mm; }
+table { width:100%; border-collapse:collapse; margin:5mm 0; break-inside:avoid; }
+th { background:#6557DF; color:white; text-align:left; }
+th,td { border:1px solid #aaa; padding:2mm; vertical-align:top; }
+ul,ol { margin-top:2mm; }
+.footer-note { color:#777; text-align:center; font-size:9pt; }
+</style>
+</head>
+<body>
+<section class="cover">
+<p>FINAL PROJECT REPORT</p>
+<h1>QUICKQUIZ</h1>
+<p class="accent">Responsive React Quiz Application</p>
+<br><br>
+<p><b>Submitted by</b><br>Bharath Kumar Chaduvula</p>
+<p><b>Project Guide</b><br>ADI NAIR SIR<br>Product Manager at THOUGHTPLEX.AI</p>
+<p><b>THOUGHTPLEX AI</b><br>Internship Project<br>December 2026</p>
+</section>
+<h1>Acknowledgment</h1>
+<p>I express my sincere gratitude to THOUGHTPLEX AI for providing the opportunity to work on a practical React-based application as part of my internship learning experience.</p>
+<p>I am especially thankful to Adi Nair Sir, Product Manager at THOUGHTPLEX.AI, for his guidance, review expectations, and encouragement throughout the project. His feedback helped me approach the application not only as a coding exercise, but as a complete software product with clear structure, documentation, version control, and deployment readiness.</p>
+<p>I also acknowledge the support of the open-source communities and official documentation of React, Vite, JavaScript, Git, GitHub, and GitHub Actions.</p>
+
+<h1>Abstract</h1>
+<p>QuickQuiz is a responsive, browser-based multiple-choice quiz application developed using React and Vite. It allows users to answer a sequence of general-knowledge questions, receive immediate feedback, track progress and score, and view a final results summary. The interface adapts to desktop and mobile screen sizes and includes accessible progress and keyboard focus behavior.</p>
+<p>The implementation uses React state for the current question, selected answer, score, and completion status. JavaScript modules store quiz questions and explanations. Vite provides the development server and production bundler. Git and GitHub provide source control, while GitHub Actions provides automated build verification for pushes and pull requests to the main branch.</p>
+
+<h1>Table of Contents</h1>
+<div class="toc">
+<p>Acknowledgment</p><p>Abstract</p><p>1. Introduction</p><p>2. Objective</p>
+<p>3. Tools and Technologies Used</p><p>4. System / Project Design</p>
+<p>5. Implementation</p><p>6. Key Functionalities</p><p>7. Challenges Faced</p>
+<p>8. Testing and Verification</p><p>9. Deployment and GitHub Integration</p>
+<p>10. Conclusion</p><p>11. References</p>
+</div>
+
+<h1>1. Introduction</h1>
+<p>Web applications are commonly used to deliver learning, assessment, entertainment, and training experiences. A quiz application is a practical example of a modern interactive application because it combines interface design, state management, data-driven rendering, feedback, validation, progress visualization, and responsive behavior.</p>
+<p>QuickQuiz was designed as a lightweight web application for answering multiple-choice questions and immediately understanding the result of each choice. It does not require a server or account system. The complete experience is delivered through static browser assets and runs in the user's browser.</p>
+<h2>1.1 Project Scope</h2>
+<ul><li>Display one question at a time</li><li>Prevent repeated answers for the active question</li><li>Show correct and incorrect feedback</li><li>Maintain live score and progress</li><li>Present a final percentage-based result</li><li>Allow the participant to restart the quiz</li><li>Support desktop and mobile layouts</li><li>Provide automated build verification</li></ul>
+
+<h1>2. Objective</h1>
+<ol><li>Build a usable interface using React components</li><li>Implement predictable application state</li><li>Create clear visual and accessible feedback</li><li>Use reusable quiz data</li><li>Use Vite for development and production builds</li><li>Apply responsive CSS</li><li>Connect the project to GitHub and CI</li><li>Document the architecture and internship experience</li></ol>
+
+<h1>3. Tools and Technologies Used</h1>
+<table><tr><th>Technology</th><th>Purpose</th><th>Use</th></tr>
+<tr><td>React 18</td><td>Component UI</td><td>App and reusable components</td></tr>
+<tr><td>React DOM</td><td>Browser rendering</td><td>src/main.jsx</td></tr>
+<tr><td>Vite 6</td><td>Development and bundling</td><td>Build configuration</td></tr>
+<tr><td>JavaScript</td><td>Logic and data</td><td>ES modules</td></tr>
+<tr><td>HTML5 / CSS3</td><td>Structure and presentation</td><td>index.html and styles</td></tr>
+<tr><td>Git / GitHub</td><td>Version control</td><td>Private repository</td></tr>
+<tr><td>GitHub Actions</td><td>Continuous integration</td><td>ci.yml</td></tr>
+<tr><td>Node.js / npm</td><td>Dependencies and scripts</td><td>Development and build</td></tr>
+</table>
+
+<h1>4. System / Project Design</h1>
+<p>The application follows a component-based architecture. main.jsx creates the React root, App.jsx owns quiz state, and smaller components render the interface.</p>
+<div class="figure"><img src="file:///C:/Users/mride/Downloads/react-quiz-app/docs/report-assets/system-context.png"><em>Figure 1: System context diagram</em></div>
+<div class="figure"><img src="file:///C:/Users/mride/Downloads/react-quiz-app/docs/report-assets/component-design.png"><em>Figure 2: React component architecture</em></div>
+<h2>4.1 State Design</h2>
+<table><tr><th>State</th><th>Initial</th><th>Purpose</th></tr><tr><td>currentIndex</td><td>0</td><td>Active question</td></tr><tr><td>selectedAnswer</td><td>""</td><td>Selected choice and feedback lock</td></tr><tr><td>score</td><td>0</td><td>Correct answers</td></tr><tr><td>isComplete</td><td>false</td><td>Display results</td></tr></table>
+
+<h1>5. Implementation</h1>
+<h2>5.1 Application Entry</h2><p>main.jsx mounts App into the root HTML element and enables React Strict Mode during development.</p>
+<h2>5.2 Quiz State and Flow</h2><p>App.jsx uses useState for the current question, selected answer, score, and completion status. handlers control selection, navigation, completion, and restart.</p>
+<h2>5.3 Question Interface</h2><p>QuestionCard maps options to buttons, applies correct or incorrect classes after selection, and displays an explanation.</p>
+<h2>5.4 Progress and Results</h2><p>ProgressBar displays question count and an ARIA progressbar. Result calculates the percentage and selects a motivational message.</p>
+
+<h1>6. Key Functionalities</h1>
+<div class="figure"><img src="file:///C:/Users/mride/Downloads/react-quiz-app/docs/report-assets/01-home.png"><em>Figure 3: Initial quiz screen</em></div>
+<div class="figure"><img src="file:///C:/Users/mride/Downloads/react-quiz-app/docs/report-assets/02-answer-feedback.png"><em>Figure 4: Immediate answer feedback</em></div>
+<div class="figure"><img src="file:///C:/Users/mride/Downloads/react-quiz-app/docs/report-assets/04-results.png"><em>Figure 5: Completed quiz results</em></div>
+<div class="figure"><img src="file:///C:/Users/mride/Downloads/react-quiz-app/docs/report-assets/05-mobile.png"><em>Figure 6: Responsive mobile view</em></div>
+
+<h1>7. Challenges Faced</h1>
+<table><tr><th>Challenge</th><th>Resolution</th></tr>
+<tr><td>Repeated answer submission</td><td>Guarded handler with selectedAnswer and completion checks</td></tr>
+<tr><td>Clear correct/wrong states</td><td>Conditional CSS classes and status symbols</td></tr>
+<tr><td>Resetting quiz state</td><td>One restart handler resets all state variables</td></tr>
+<tr><td>Small screen layout</td><td>Responsive media queries</td></tr>
+<tr><td>Automated verification</td><td>GitHub Actions CI workflow</td></tr>
+<tr><td>Workflow publishing permission</td><td>GitHub CLI authentication with workflow scope</td></tr>
+</table>
+
+<h1>8. Testing and Verification</h1>
+<p>The project was compiled using npm run build. Vite successfully generated dist/index.html and hashed JavaScript and CSS assets.</p>
+<table><tr><th>Check</th><th>Result</th></tr><tr><td>npm install</td><td>66 packages; no vulnerabilities reported</td></tr><tr><td>npm run build</td><td>Production build succeeded</td></tr><tr><td>Desktop flow</td><td>Home, feedback, and results states verified</td></tr><tr><td>Mobile flow</td><td>Verified at 390 x 844</td></tr><tr><td>GitHub Actions</td><td>CI build succeeded</td></tr><tr><td>Git status</td><td>main synchronized with origin/main</td></tr></table>
+
+<h1>9. Deployment and GitHub Integration</h1>
+<p>Private repository: <b>https://github.com/Bharath-Kumar-Chaduvula/react-quiz-app</b></p>
+<p>The CI workflow triggers for pushes and pull requests targeting main. It checks out the source, configures Node.js 20, runs npm ci, executes npm run build, and uploads dist as an artifact.</p>
+<p>Because QuickQuiz is a static application, dist can be deployed to GitHub Pages, Netlify, Vercel, Azure Static Web Apps, or another static hosting provider.</p>
+
+<h1>10. Conclusion</h1>
+<p>The QuickQuiz internship project demonstrates a complete React application lifecycle from implementation to version control and automated build verification. It provides clear quiz interactions, immediate learning feedback, progress indication, final results, and responsive presentation.</p>
+<p>This experience improved practical understanding of component architecture, state management, conditional rendering, responsive CSS, build tooling, Git, GitHub, CI, and technical documentation. Future enhancements include timers, randomized questions, shuffled answers, categories, persistent high scores, testing, dark mode, and public deployment.</p>
+
+<h1>11. References</h1>
+<p>1. React Documentation — https://react.dev/</p>
+<p>2. Vite Documentation — https://vite.dev/</p>
+<p>3. Mozilla Developer Network — https://developer.mozilla.org/</p>
+<p>4. Git Documentation — https://git-scm.com/doc</p>
+<p>5. GitHub Documentation — https://docs.github.com/</p>
+<p>6. GitHub Actions Documentation — https://docs.github.com/actions</p>
+<p>7. GitHub CLI Manual — https://cli.github.com/manual/</p>
+<p class="footer-note">THOUGHTPLEX AI — QuickQuiz Final Project Report — December 2026</p>
+</body></html>
