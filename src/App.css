@@ -13,10 +13,10 @@
 .brand-mark {
   display: grid; place-items: center; width: 48px; height: 48px;
   border-radius: 15px; color: white; background: #6557df;
-  font: 800 25px 'Manrope', sans-serif; box-shadow: 0 8px 18px #6557df35;
+  font: 800 25px var(--font-display); box-shadow: 0 8px 18px #6557df35;
 }
 .eyebrow { margin: 0 0 3px; color: #777f94; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
-.app-header h1 { margin: 0; font: 800 22px 'Manrope', sans-serif; letter-spacing: -.7px; }
+.app-header h1 { margin: 0; font: 800 22px var(--font-display); letter-spacing: -.7px; }
 
 .quiz-panel {
   padding: 32px;
@@ -38,7 +38,7 @@
 .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6557df, #9588ff); transition: width .25s ease; }
 
 .question-number { margin: 0 0 10px; color: #8175df; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
-.question-card h2 { margin: 0 0 24px; font: 700 clamp(20px, 4vw, 26px)/1.35 'Manrope', sans-serif; letter-spacing: -.6px; }
+.question-card h2 { margin: 0 0 24px; font: 700 clamp(20px, 4vw, 26px)/1.35 var(--font-display); letter-spacing: -.6px; }
 .options-list { display: grid; gap: 12px; }
 .option-button {
   display: flex; align-items: center; gap: 13px; width: 100%; min-height: 58px;
@@ -76,8 +76,8 @@
 
 .result-card { padding: 24px 0 12px; text-align: center; }
 .result-icon { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 24px; background: #f2efff; font-size: 34px; }
-.result-card h2 { margin: 7px 0 12px; font: 800 28px 'Manrope', sans-serif; }
-.result-score { margin: 0; color: #6557df; font: 800 58px 'Manrope', sans-serif; letter-spacing: -3px; }
+.result-card h2 { margin: 7px 0 12px; font: 800 28px var(--font-display); }
+.result-score { margin: 0; color: #6557df; font: 800 58px var(--font-display); letter-spacing: -3px; }
 .result-score span { color: #a2a7b4; font-size: 30px; }
 .result-percentage { margin: 0; color: #555f75; font-weight: 700; }
 .result-message { margin: 16px 0 24px; color: #7b8395; }
