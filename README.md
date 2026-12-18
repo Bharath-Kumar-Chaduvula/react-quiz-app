@@ -47,7 +47,9 @@ git --version
    npm run dev
    ```
 
-4. Open the local URL printed by Vite (usually `http://localhost:5173`).
+4. Open the local URL printed by Vite (usually `http://localhost:5173`; if that port is already in use, Vite selects the next available port automatically).
+
+> **Windows PowerShell tip:** If PowerShell reports that `npm.ps1` cannot be loaded due to execution policy, use `npm.cmd` instead (for example, `npm.cmd install`, `npm.cmd run dev`, `npm.cmd run build`), or run `npm` from Command Prompt.
 
 ## Build for production
 
@@ -93,7 +95,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component, state-flow, buil
 ## Project structure
 
 ```text
-public/
+docs/
+  ARCHITECTURE.md
 src/
   components/   Reusable UI components
   data/         Quiz questions
