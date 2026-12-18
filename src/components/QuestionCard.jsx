@@ -19,7 +19,7 @@ function QuestionCard({ question, questionNumber, selected, onAnswer }) {
           return (
             <button
               className={optionClass}
-              key={option}
+              key={`${questionNumber}-${index}`}
               type="button"
               onClick={() => onAnswer(option)}
               disabled={Boolean(selected)}
